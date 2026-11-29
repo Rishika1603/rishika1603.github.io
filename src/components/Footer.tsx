@@ -1,64 +1,105 @@
-import { motion } from 'framer-motion';
-import { Terminal, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
+import { scrollToId, scrollToTop } from '../lib/scroll';
+
+const sections = [
+  { label: 'Home', id: 'home' },
+  { label: 'About', id: 'about' },
+  { label: 'Expertise', id: 'expertise' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Contact', id: 'contact' },
+];
+
+const elsewhere = [
+  { label: 'GitHub', href: 'https://github.com/Rishika1603' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rishika-vishwakarma-294108213' },
+  { label: 'Email', href: 'mailto:rishikavish16@gmail.com' },
+  { label: 'Resume', href: '/Rishika_Vishwakarma_Resume.pdf?v=4' },
+];
 
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="bg-[#050505] border-t border-white/[0.06] pt-16 pb-8">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-start justify-between gap-10 mb-12">
+    <footer className="relative border-t border-white/10 py-12">
+      <div className="shell">
+        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div>
-            <a href="#about" className="flex items-center gap-2.5 mb-4 group">
-              <div className="w-8 h-8 bg-accent/10 border border-accent/20 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:bg-accent/20">
-                <Terminal size={16} className="text-accent" />
-              </div>
-              <span className="text-white font-semibold text-sm tracking-tight font-mono">
-                rishika<span className="text-accent">.dev</span>
+            <a
+              href="#home"
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToId('home');
+              }}
+              className="flex items-center gap-3"
+            >
+              <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.15] font-serif text-sm text-chalk">
+                RV
+                <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-gold" />
               </span>
+              <span className="text-[13px] tracking-wide text-chalk">Rishika Vishwakarma</span>
             </a>
-            <p className="text-gray-500 text-sm leading-relaxed max-w-xs">
-              Backend software engineer building compliant, robust, and AI-powered enterprise software applications.
+            <p className="mt-4 max-w-xs text-xs leading-relaxed text-haze">
+              AI engineer and full-stack developer building intelligent systems and the systems
+              around them.
             </p>
           </div>
 
-          <div className="flex flex-col gap-3">
-            <h4 className="text-white text-xs font-semibold mb-1 uppercase tracking-wider">Connect</h4>
-            <div className="flex flex-col gap-2.5">
-              <a
-                href="mailto:rishikavish16@gmail.com"
-                className="text-gray-500 hover:text-white text-sm flex items-center gap-2 transition-colors duration-300"
-              >
-                <Mail size={14} className="text-accent/60" />
-                rishikavish16@gmail.com
-              </a>
-              <a
-                href="https://github.com/Rishika1603"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-500 hover:text-white text-sm flex items-center gap-2 transition-colors duration-300"
-              >
-                <Github size={14} className="text-accent/60" />
-                GitHub
-              </a>
-              <a
-                href="https://www.linkedin.com/in/rishika-vishwakarma-294108213"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-500 hover:text-white text-sm flex items-center gap-2 transition-colors duration-300"
-              >
-                <Linkedin size={14} className="text-accent/60" />
-                LinkedIn
-              </a>
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+            <div>
+              <p className="label text-gold">Sections</p>
+              <ul className="mt-3 space-y-2 text-xs text-haze">
+                {sections.map((item) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => scrollToId(item.id)}
+                      className="transition-colors hover:text-chalk"
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="label text-gold">Elsewhere</p>
+              <ul className="mt-3 space-y-2 text-xs text-haze">
+                {elsewhere.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      {...(item.href.startsWith('http')
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
+                      className="transition-colors hover:text-chalk"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="hidden sm:block">
+              <p className="label text-gold">Identity</p>
+              <p className="mt-3 max-w-[12rem] font-mono text-[9px] leading-relaxed tracking-[0.14em] text-haze">
+                CINEMATIC ENGINEERING — WHERE INTELLIGENCE MEETS INNOVATION
+              </p>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-white/[0.04] pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-gray-600 text-xs font-mono">
-            © {new Date().getFullYear()} Rishika Vishwakarma
-          </p>
-          <p className="text-gray-600 text-xs font-mono">
-            Mumbai, India
-          </p>
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 font-mono text-[10px] tracking-[0.06em] text-haze sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} Rishika Vishwakarma</p>
+          <p className="hidden md:block">Designed &amp; built with React, GSAP and Framer Motion</p>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-2 transition-colors hover:text-chalk"
+          >
+            Back to top
+            <ArrowUp size={12} />
+          </button>
         </div>
       </div>
     </footer>
