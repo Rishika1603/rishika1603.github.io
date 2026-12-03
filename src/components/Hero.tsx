@@ -4,6 +4,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import gsap from 'gsap';
 import ParticleField from './ParticleField';
+import HeroVideo from './HeroVideo';
 import { scrollToId } from '../lib/scroll';
 
 function HeroLine({ text, className = '' }: { text: string; className?: string }) {
@@ -100,6 +101,7 @@ export default function Hero({ ready }: { ready: boolean }) {
       onPointerMove={handlePointer}
       className="relative flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16 lg:pt-28"
     >
+      <HeroVideo src="/port2.mp4" fallback="/profile.jpg" />
       <ParticleField className="absolute inset-0 h-full w-full opacity-70" />
 
       <div
